@@ -75,6 +75,9 @@ nav .badge[hidden]{display:none}nav .badge{position:absolute;top:4px;right:calc(
 .chip small{color:var(--mute);font-size:12px;font-weight:600}
 .chip[aria-pressed=true]{background:var(--blue);color:#fff}
 .chip[aria-pressed=true] small{color:#fffb}
+.chip.sub{min-height:36px;font-size:13px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.chip.sub[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+#subs{margin-top:4px}#subs[hidden]{display:none}
 .dots{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .dotb{width:30px;height:30px;border-radius:50%;border:1px solid #0002;padding:0}
 .dotb[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--blue)}
@@ -149,6 +152,7 @@ nav .badge[hidden]{display:none}nav .badge{position:absolute;top:4px;right:calc(
     <button id="addItem" class="btn lime">+ Teil</button>
   </div>
   <div id="cats" class="chips scroll" role="toolbar" aria-label="Kategorien"></div>
+  <div id="subs" class="chips scroll" role="toolbar" aria-label="Unterkategorien" hidden></div>
   <div class="row2">
     <div id="cols" class="dots" aria-label="Farben"></div>
     <label class="sw"><input type="checkbox" id="hideL"> Wäsche ausblenden</label>
@@ -335,7 +339,7 @@ textarea.inp{padding:12px 16px;min-height:80px;resize:vertical}
 .ward{align-self:center;margin-top:40px;width:min(430px,92vw,calc(70dvh * .72));aspect-ratio:3/4.15;position:relative;perspective:1500px}
 .ward .frame{position:absolute;inset:0;border-radius:26px;background:#2a1d4f;padding:12px;box-shadow:0 30px 60px #3b1f8a55,inset 0 0 0 2px #4a3a85}
 .ward .frame::before{content:"";position:absolute;left:10%;right:10%;bottom:-14px;height:14px;background:#1f1540;border-radius:0 0 8px 8px}
-.inside{height:100%;display:grid;gap:8px;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1.55fr 1fr 1fr .9fr;grid-template-areas:"j j h h s s" "w w w t t t" "p p p p p p" "f f f a a a"}
+.inside{height:100%;display:grid;gap:8px;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1.55fr 1fr 1fr .9fr;grid-template-areas:"j j h h s s" "w w t t k k" "p p p p x x" "f f f a a a"}
 .spot{border:0;border-radius:14px;position:relative;overflow:hidden;color:#12121c;text-align:left;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transform:scale(.94);transition:opacity .35s,transform .35s,filter .15s}
 .intro.open .spot{opacity:1;transform:none}
 .spot:hover{filter:brightness(1.06)}
@@ -403,11 +407,11 @@ textarea.inp{padding:12px 16px;min-height:80px;resize:vertical}
   </div>
   <div class="bottom">
     <button class="btn lime" data-intro="all">Alles zeigen</button>
-    <button class="btn" style="background:#ffffffaa;color:#1f1342" data-intro="dealer">Dealer fragen</button>
+    <button class="btn" style="background:#ffffffaa;color:#1f1342" data-intro="dealer">Stylist fragen</button>
     <p class="tap">Tipp auf ein Fach, um direkt dahin zu springen.<br>Demo-Version: alles bleibt nur auf diesem Gerät.</p>
   </div>
 </div>
-<button class="dealerFab" id="dealerFab" aria-label="Mit Dealer reden"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#d8c8ff"/><path d="M9 48c0-6 3.5-9.5 7-10.5-3.5-3.5-5.5-8.5-5.5-14.5C10.5 13 16.5 5.5 24 5.5S37.5 13 37.5 23c0 6-2 11-5.5 14.5 3.5 1 7 4.5 7 10.5z" fill="#1d1b26"/><path d="M16 11q8-4.5 16 0M13 16q11-5.5 22 0M12.5 33q11.5 4 23 0" stroke="#34303f" stroke-width="1.6" fill="none"/><rect x="13.5" y="19.5" width="21" height="9" rx="4.5" fill="#f3d6c6"/><path d="M15 21.5q4.5-1.6 7.5 0M25.5 21.5q4.5-1.6 7.5 0" stroke="#d9b4a2" stroke-width="1" fill="none"/><ellipse cx="19.5" cy="24.4" rx="2.8" ry="2.1" fill="#fff"/><ellipse cx="28.5" cy="24.4" rx="2.8" ry="2.1" fill="#fff"/><circle cx="20.1" cy="24.5" r="1.4" fill="#2a1d14"/><circle cx="29.1" cy="24.5" r="1.4" fill="#2a1d14"/><rect x="29" y="36" width="6" height="3" rx="1" fill="#dcff7d"/></svg><span class="dname">Dealer</span></button>
+<button class="dealerFab" id="dealerFab" aria-label="Mit dem Stylist reden"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#d8c8ff"/><path d="M9 48c0-6 3.5-9.5 7-10.5-3.5-3.5-5.5-8.5-5.5-14.5C10.5 13 16.5 5.5 24 5.5S37.5 13 37.5 23c0 6-2 11-5.5 14.5 3.5 1 7 4.5 7 10.5z" fill="#1d1b26"/><path d="M16 11q8-4.5 16 0M13 16q11-5.5 22 0M12.5 33q11.5 4 23 0" stroke="#34303f" stroke-width="1.6" fill="none"/><rect x="13.5" y="19.5" width="21" height="9" rx="4.5" fill="#f3d6c6"/><path d="M15 21.5q4.5-1.6 7.5 0M25.5 21.5q4.5-1.6 7.5 0" stroke="#d9b4a2" stroke-width="1" fill="none"/><ellipse cx="19.5" cy="24.4" rx="2.8" ry="2.1" fill="#fff"/><ellipse cx="28.5" cy="24.4" rx="2.8" ry="2.1" fill="#fff"/><circle cx="20.1" cy="24.5" r="1.4" fill="#2a1d14"/><circle cx="29.1" cy="24.5" r="1.4" fill="#2a1d14"/><rect x="29" y="36" width="6" height="3" rx="1" fill="#dcff7d"/></svg><span class="dname">Stylist</span></button>
 
 <div id="sheet" class="ov" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-label="Details">
@@ -420,7 +424,7 @@ textarea.inp{padding:12px 16px;min-height:80px;resize:vertical}
 <script>
 /* Closet for Profit – Demo ohne Konto: alles bleibt auf diesem Gerät */
 (function(){
-const SVG={"hoodie": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTUwIDcyUTIwMCA0NCAyNTAgNzJMMjYyIDkyUTMzMCAxMTAgMzUyIDE3MEwzNzIgMzAwTDMzMCAzMTBMMzEwIDIwMEwzMDAgMzQwUTIwMCAzNTIgMTAwIDM0MEw5MCAyMDBMNzAgMzEwTDI4IDMwMEw0OCAxNzBRNzAgMTEwIDEzOCA5MloiIGZpbGw9IiNhNGE2YWEiLz48cGF0aCBkPSJNMzEwIDIwMEwzMDAgMzQwUTI1MCAzNDggMjMwIDM0NkwyNjIgOTJRMzMwIDExMCAzNTIgMTcwTDM3MiAzMDBMMzMwIDMxMFoiIGZpbGw9IiMwMDAiIG9wYWNpdHk9Ii4wNyIvPjxwYXRoIGQ9Ik0xNTAgNzJRMjAwIDMwIDI1MCA3MlEyNDYgMTIyIDIwMCAxMzBRMTU0IDEyMiAxNTAgNzJaIiBmaWxsPSIjOGY5MTk1Ii8+PHBhdGggZD0iTTE2OCA4MFEyMDAgNjAgMjMyIDgwUTIyNiAxMTIgMjAwIDExNlExNzQgMTEyIDE2OCA4MFoiIGZpbGw9IiM2YzZlNzIiLz48cGF0aCBkPSJNMTg4IDEyMkwxODQgMTg0TTIxMiAxMjJMMjE2IDE4NCIgc3Ryb2tlPSIjZjRmNGY0IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNDAgMjUwTDI2MCAyNTBMMjgyIDMxNkwxMTggMzE2WiIgZmlsbD0iIzk3OTk5ZCIvPjxwYXRoIGQ9Ik0xMDAgMzIyUTIwMCAzMzQgMzAwIDMyMkwzMDAgMzQwUTIwMCAzNTIgMTAwIDM0MFoiIGZpbGw9IiM4YThjOTAiLz48cGF0aCBkPSJNMjggMzAwTDcwIDMxMEw2NyAzMjRMMjUgMzE0WiBNMzcyIDMwMEwzMzAgMzEwTDMzMyAzMjRMMzc1IDMxNFoiIGZpbGw9IiM4YThjOTAiLz48L3N2Zz4K", "tshirt": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTQwIDcyUTIwMCA5NiAyNjAgNzJMMzQwIDExMEwzNzIgMTgwTDMxOCAyMDJMMzAwIDE3MEwzMDAgMzQwUTIwMCAzNTAgMTAwIDM0MEwxMDAgMTcwTDgyIDIwMkwyOCAxODBMNjAgMTEwWiIgZmlsbD0iIzIzMjMyNSIvPjxwYXRoIGQ9Ik0zMDAgMTcwTDMwMCAzNDBRMjYwIDM0NiAyMzYgMzQ2TDI2MCA3MkwzNDAgMTEwTDM3MiAxODBMMzE4IDIwMloiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4wNCIvPjxwYXRoIGQ9Ik0xNDAgNzJRMjAwIDk2IDI2MCA3MlEyNTIgODggMjAwIDEwNlExNDggODggMTQwIDcyWiIgZmlsbD0iIzNiM2IzZSIvPjxwYXRoIGQ9Ik0xNTAgMjAwUTIwMCAyMTQgMjUwIDE5NiIgc3Ryb2tlPSIjMmYyZjMyIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=", "sweater": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTQ1IDcyUTIwMCA5MiAyNTUgNzJMMjcwIDgyUTMzNSAxMDUgMzUyIDE3MEwzNzIgMzAwTDMzMCAzMTBMMzEwIDIwMEwzMDAgMzM1UTIwMCAzNDggMTAwIDMzNUw5MCAyMDBMNzAgMzEwTDI4IDMwMEw0OCAxNzBRNjUgMTA1IDEzMCA4MloiIGZpbGw9IiMyODM0NmEiLz48ZyBzdHJva2U9IiMzMzQxN2UiIHN0cm9rZS13aWR0aD0iMyIgb3BhY2l0eT0iLjgiPjxwYXRoIGQ9Ik0xMzAgMTMwVjMxOE0xNTAgMTIwVjMyME0xNzAgMTE4VjMyMk0xOTAgMTE2VjMyMk0yMTAgMTE2VjMyMk0yMzAgMTE4VjMyMk0yNTAgMTIwVjMyME0yNzAgMTMwVjMxOCIvPjwvZz48cGF0aCBkPSJNMTQ1IDcyUTIwMCA5MiAyNTUgNzJRMjUyIDkyIDIwMCAxMTJRMTQ4IDkyIDE0NSA3MloiIGZpbGw9IiMxZDI1NTAiLz48cGF0aCBkPSJNMTAwIDMxOFEyMDAgMzMwIDMwMCAzMThMMzAwIDMzNVEyMDAgMzQ4IDEwMCAzMzVaIiBmaWxsPSIjMWQyNTUwIi8+PHBhdGggZD0iTTI4IDMwMEw3MCAzMTBMNjcgMzI2TDI1IDMxNlpNMzcyIDMwMEwzMzAgMzEwTDMzMyAzMjZMMzc1IDMxNloiIGZpbGw9IiMxZDI1NTAiLz48L3N2Zz4K", "jeans": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTMwIDUwTDI3MCA1MEwyODQgMTIwTDMwMiAzNTJMMjIyIDM1NEwyMDQgMTUyTDE5NiAxNTJMMTc4IDM1NEw5OCAzNTJMMTE2IDEyMFoiIGZpbGw9IiM0NjcwYTkiLz48cGF0aCBkPSJNMjA0IDE1MkwyMjIgMzU0TDMwMiAzNTJMMjg0IDEyMEwyNzAgNTBMMjQwIDUwWiIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjA4Ii8+PHJlY3QgeD0iMTMwIiB5PSI1MCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNiNWY5MiIvPjxwYXRoIGQ9Ik0yMDAgNzJWMTUwTTE0MCA3NlExNTAgMTEwIDE3OCAxMTJNMjYwIDc2UTI1MCAxMTAgMjIyIDExMiIgc3Ryb2tlPSIjMzQ1NzhhIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMTM0IDYwSDI2Nk0yMDAgNzZRMTk2IDEyMCAxODYgMTQwIiBzdHJva2U9IiNjOWEyNGEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA1IiBmaWxsPSJub25lIi8+PC9zdmc+Cg==", "cargo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTI2IDUwTDI3NCA1MEwyOTAgMTIwTDMwNiAzNTJMMjIyIDM1NEwyMDQgMTUyTDE5NiAxNTJMMTc4IDM1NEw5NCAzNTJMMTEwIDEyMFoiIGZpbGw9IiNjZGJiOTgiLz48cGF0aCBkPSJNMjA0IDE1MkwyMjIgMzU0TDMwNiAzNTJMMjkwIDEyMEwyNzQgNTBMMjQ0IDUwWiIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjA2Ii8+PHJlY3QgeD0iMTI2IiB5PSI1MCIgd2lkdGg9IjE0OCIgaGVpZ2h0PSIyMiIgZmlsbD0iI2I5YTc4MyIvPjxwYXRoIGQ9Ik0yMDAgNzJWMTUwIiBzdHJva2U9IiNhZDliNzgiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjEwMCIgeT0iMjAwIiB3aWR0aD0iNTYiIGhlaWdodD0iNjQiIHJ4PSI2IiBmaWxsPSIjYmZhZDg5Ii8+PHJlY3QgeD0iMjQ0IiB5PSIyMDAiIHdpZHRoPSI1NiIgaGVpZ2h0PSI2NCIgcng9IjYiIGZpbGw9IiNiM2ExN2UiLz48cGF0aCBkPSJNMTAwIDIxNEgxNTZNMjQ0IDIxNEgzMDAiIHN0cm9rZT0iI2E4OTY2ZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+Cg==", "sneaker": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC0yMCkiPjxwYXRoIGQ9Ik01OCAyNTJRNjYgMTg2IDEyOCAxODBMMTg2IDE3NlEyMTQgMTQ2IDI1MCAxNTRMMzAyIDIwNFEzNTAgMjE4IDM1MiAyNTJMMzUyIDI3MEw1NiAyNzBaIiBmaWxsPSIjZmRmZGZkIiBzdHJva2U9IiNkMmQyZDIiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik01OCAyNTJRNjYgMTg2IDEyOCAxODBMMTUwIDE3OVExMjAgMjIwIDEyOCAyNzBMNTYgMjcwWiIgZmlsbD0iI2VjZWNlYyIvPjxwYXRoIGQ9Ik0yMDAgMTg2TDIzNiAyMTRNMjE0IDE3NkwyNTAgMjA0TTIyOCAxNjhMMjYyIDE5NiIgc3Ryb2tlPSIjYzdjN2M3IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yOTAgMTk2TDMyMCAyMTRMMzE2IDIzNkwyODQgMjMwWiIgZmlsbD0iI2I5YmJiZiIvPjxwYXRoIGQ9Ik01MCAyNjJMMzYwIDI2MlEzNjQgMjkyIDM0MCAyOTRMNzAgMjk0UTQ2IDI5MiA1MCAyNjJaIiBmaWxsPSIjZTllOGUzIiBzdHJva2U9IiNjZGNkY2QiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik02MCAyODBIMzUwIiBzdHJva2U9IiNkNmQ1Y2YiIHN0cm9rZS13aWR0aD0iMyIvPjwvZz48L3N2Zz4K", "jacke": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTQwIDYyTDI2MCA2MkwyNzIgODBRMzM1IDEwMCAzNTIgMTY1TDM3MCAzMDBMMzI4IDMxMkwzMTAgMjAwTDMwNCAzNDJMOTYgMzQyTDkwIDIwMEw3MiAzMTJMMzAgMzAwTDQ4IDE2NVE2NSAxMDAgMTI4IDgwWiIgZmlsbD0iIzJjMmQzMSIvPjxnIHN0cm9rZT0iIzFjMWQyMCIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik05NiAxNTBRMjAwIDE2MiAzMDQgMTUwTTk0IDIwMFEyMDAgMjEyIDMwNiAyMDBNOTYgMjUwUTIwMCAyNjIgMzA0IDI1ME05OCAzMDBRMjAwIDMxMiAzMDIgMzAwIi8+PHBhdGggZD0iTTUwIDIwMEw4NCAyMDZNNDQgMjUwTDgwIDI1Nk0zNDAgMjA2TDM1NiAyMDBNMzI2IDI1NkwzNjIgMjUwIi8+PC9nPjxwYXRoIGQ9Ik0xNDAgNjJMMjYwIDYyTDI2MiAxMDBRMjAwIDExNCAxMzggMTAwWiIgZmlsbD0iIzNiM2M0MSIvPjxwYXRoIGQ9Ik0yMDAgMTA2VjM0MiIgc3Ryb2tlPSIjOGU5MDk2IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMzAgMzAwTDcyIDMxMkw2OSAzMjZMMjcgMzE0Wk0zNzAgMzAwTDMyOCAzMTJMMzMxIDMyNkwzNzMgMzE0WiIgZmlsbD0iIzFjMWQyMCIvPjwvc3ZnPgo=", "cap": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNOTIgMjM2UTk2IDEyOCAyMDAgMTIwUTMwNCAxMjggMzA4IDIzNloiIGZpbGw9IiMyYTJkMzMiLz48cGF0aCBkPSJNMjAwIDEyMFEyNTAgMTI0IDI3OCAxNjBRMzAwIDE5NiAzMDggMjM2SDI1MlEyNDggMTcwIDIwMCAxMjBaIiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMTIiLz48cGF0aCBkPSJNMjAwIDEyMFYyMzZNMTQ2IDEzMlExNjAgMTgwIDE2MCAyMzZNMjU0IDEzMlEyNDAgMTgwIDI0MCAyMzYiIHN0cm9rZT0iIzFjMWUyMiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTIyIiByPSI4IiBmaWxsPSIjMWMxZTIyIi8+PHBhdGggZD0iTTg0IDIzNkgzMTZRMzcyIDI0MCAzODAgMjYyUTMwMCAyNzYgMjAwIDI2OFExMzAgMjY2IDg0IDI1NFoiIGZpbGw9IiMzMzM2M2QiLz48cGF0aCBkPSJNMTUwIDE5NkgyNTAiIHN0cm9rZT0iI2Q3ZmYzYSIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==", "hemd": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTUwIDY0TDI1MCA2NEwzMzAgMTA0TDM2NiAzMDBMMzI2IDMxMkwzMDAgMTkwTDMwMCAzNDRMMTAwIDM0NEwxMDAgMTkwTDc0IDMxMkwzNCAzMDBMNzAgMTA0WiIgZmlsbD0iI2YzZjBlOCIvPjxwYXRoIGQ9Ik0zMDAgMTkwTDMwMCAzNDRMMjQwIDM0NEwyNTAgNjRMMzMwIDEwNEwzNjYgMzAwTDMyNiAzMTJaIiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMDUiLz48ZyBzdHJva2U9IiM4ZmIwZDgiIHN0cm9rZS13aWR0aD0iNCIgb3BhY2l0eT0iLjgiPjxwYXRoIGQ9Ik0xMjAgOTBWMzQwTTE1MCA3MFYzNDRNMTgwIDcwVjM0NE0yMjAgNzBWMzQ0TTI1MCA3MFYzNDRNMjgwIDkwVjM0MCIvPjwvZz48cGF0aCBkPSJNMTUwIDY0TDIwMCAxMDRMMTgwIDEyOEwxNDAgODJaTTI1MCA2NEwyMDAgMTA0TDIyMCAxMjhMMjYwIDgyWiIgZmlsbD0iI2UyZGRkMCIvPjxwYXRoIGQ9Ik0yMDAgMTA0VjM0NCIgc3Ryb2tlPSIjZDZkMGMwIiBzdHJva2Utd2lkdGg9IjMiLz48ZyBmaWxsPSIjYmRiNmEzIj48Y2lyY2xlIGN4PSIyMDgiIGN5PSIxNTAiIHI9IjQiLz48Y2lyY2xlIGN4PSIyMDgiIGN5PSIyMDAiIHI9IjQiLz48Y2lyY2xlIGN4PSIyMDgiIGN5PSIyNTAiIHI9IjQiLz48Y2lyY2xlIGN4PSIyMDgiIGN5PSIzMDAiIHI9IjQiLz48L2c+PC9zdmc+Cg=="};
+const SVG={"hoodie": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTUwIDcyUTIwMCA0NCAyNTAgNzJMMjYyIDkyUTMzMCAxMTAgMzUyIDE3MEwzNzIgMzAwTDMzMCAzMTBMMzEwIDIwMEwzMDAgMzQwUTIwMCAzNTIgMTAwIDM0MEw5MCAyMDBMNzAgMzEwTDI4IDMwMEw0OCAxNzBRNzAgMTEwIDEzOCA5MloiIGZpbGw9IiNhNGE2YWEiLz48cGF0aCBkPSJNMzEwIDIwMEwzMDAgMzQwUTI1MCAzNDggMjMwIDM0NkwyNjIgOTJRMzMwIDExMCAzNTIgMTcwTDM3MiAzMDBMMzMwIDMxMFoiIGZpbGw9IiMwMDAiIG9wYWNpdHk9Ii4wNyIvPjxwYXRoIGQ9Ik0xNTAgNzJRMjAwIDMwIDI1MCA3MlEyNDYgMTIyIDIwMCAxMzBRMTU0IDEyMiAxNTAgNzJaIiBmaWxsPSIjOGY5MTk1Ii8+PHBhdGggZD0iTTE2OCA4MFEyMDAgNjAgMjMyIDgwUTIyNiAxMTIgMjAwIDExNlExNzQgMTEyIDE2OCA4MFoiIGZpbGw9IiM2YzZlNzIiLz48cGF0aCBkPSJNMTg4IDEyMkwxODQgMTg0TTIxMiAxMjJMMjE2IDE4NCIgc3Ryb2tlPSIjZjRmNGY0IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNDAgMjUwTDI2MCAyNTBMMjgyIDMxNkwxMTggMzE2WiIgZmlsbD0iIzk3OTk5ZCIvPjxwYXRoIGQ9Ik0xMDAgMzIyUTIwMCAzMzQgMzAwIDMyMkwzMDAgMzQwUTIwMCAzNTIgMTAwIDM0MFoiIGZpbGw9IiM4YThjOTAiLz48cGF0aCBkPSJNMjggMzAwTDcwIDMxMEw2NyAzMjRMMjUgMzE0WiBNMzcyIDMwMEwzMzAgMzEwTDMzMyAzMjRMMzc1IDMxNFoiIGZpbGw9IiM4YThjOTAiLz48L3N2Zz4K", "tshirt": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTQwIDcyUTIwMCA5NiAyNjAgNzJMMzQwIDExMEwzNzIgMTgwTDMxOCAyMDJMMzAwIDE3MEwzMDAgMzQwUTIwMCAzNTAgMTAwIDM0MEwxMDAgMTcwTDgyIDIwMkwyOCAxODBMNjAgMTEwWiIgZmlsbD0iIzIzMjMyNSIvPjxwYXRoIGQ9Ik0zMDAgMTcwTDMwMCAzNDBRMjYwIDM0NiAyMzYgMzQ2TDI2MCA3MkwzNDAgMTEwTDM3MiAxODBMMzE4IDIwMloiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4wNCIvPjxwYXRoIGQ9Ik0xNDAgNzJRMjAwIDk2IDI2MCA3MlEyNTIgODggMjAwIDEwNlExNDggODggMTQwIDcyWiIgZmlsbD0iIzNiM2IzZSIvPjxwYXRoIGQ9Ik0xNTAgMjAwUTIwMCAyMTQgMjUwIDE5NiIgc3Ryb2tlPSIjMmYyZjMyIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=", "sweater": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTQ1IDcyUTIwMCA5MiAyNTUgNzJMMjcwIDgyUTMzNSAxMDUgMzUyIDE3MEwzNzIgMzAwTDMzMCAzMTBMMzEwIDIwMEwzMDAgMzM1UTIwMCAzNDggMTAwIDMzNUw5MCAyMDBMNzAgMzEwTDI4IDMwMEw0OCAxNzBRNjUgMTA1IDEzMCA4MloiIGZpbGw9IiMyODM0NmEiLz48ZyBzdHJva2U9IiMzMzQxN2UiIHN0cm9rZS13aWR0aD0iMyIgb3BhY2l0eT0iLjgiPjxwYXRoIGQ9Ik0xMzAgMTMwVjMxOE0xNTAgMTIwVjMyME0xNzAgMTE4VjMyMk0xOTAgMTE2VjMyMk0yMTAgMTE2VjMyMk0yMzAgMTE4VjMyMk0yNTAgMTIwVjMyME0yNzAgMTMwVjMxOCIvPjwvZz48cGF0aCBkPSJNMTQ1IDcyUTIwMCA5MiAyNTUgNzJRMjUyIDkyIDIwMCAxMTJRMTQ4IDkyIDE0NSA3MloiIGZpbGw9IiMxZDI1NTAiLz48cGF0aCBkPSJNMTAwIDMxOFEyMDAgMzMwIDMwMCAzMThMMzAwIDMzNVEyMDAgMzQ4IDEwMCAzMzVaIiBmaWxsPSIjMWQyNTUwIi8+PHBhdGggZD0iTTI4IDMwMEw3MCAzMTBMNjcgMzI2TDI1IDMxNlpNMzcyIDMwMEwzMzAgMzEwTDMzMyAzMjZMMzc1IDMxNloiIGZpbGw9IiMxZDI1NTAiLz48L3N2Zz4K", "jeans": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTMwIDUwTDI3MCA1MEwyODQgMTIwTDMwMiAzNTJMMjIyIDM1NEwyMDQgMTUyTDE5NiAxNTJMMTc4IDM1NEw5OCAzNTJMMTE2IDEyMFoiIGZpbGw9IiM0NjcwYTkiLz48cGF0aCBkPSJNMjA0IDE1MkwyMjIgMzU0TDMwMiAzNTJMMjg0IDEyMEwyNzAgNTBMMjQwIDUwWiIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjA4Ii8+PHJlY3QgeD0iMTMwIiB5PSI1MCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNiNWY5MiIvPjxwYXRoIGQ9Ik0yMDAgNzJWMTUwTTE0MCA3NlExNTAgMTEwIDE3OCAxMTJNMjYwIDc2UTI1MCAxMTAgMjIyIDExMiIgc3Ryb2tlPSIjMzQ1NzhhIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMTM0IDYwSDI2Nk0yMDAgNzZRMTk2IDEyMCAxODYgMTQwIiBzdHJva2U9IiNjOWEyNGEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA1IiBmaWxsPSJub25lIi8+PC9zdmc+Cg==", "cargo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTI2IDUwTDI3NCA1MEwyOTAgMTIwTDMwNiAzNTJMMjIyIDM1NEwyMDQgMTUyTDE5NiAxNTJMMTc4IDM1NEw5NCAzNTJMMTEwIDEyMFoiIGZpbGw9IiNjZGJiOTgiLz48cGF0aCBkPSJNMjA0IDE1MkwyMjIgMzU0TDMwNiAzNTJMMjkwIDEyMEwyNzQgNTBMMjQ0IDUwWiIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjA2Ii8+PHJlY3QgeD0iMTI2IiB5PSI1MCIgd2lkdGg9IjE0OCIgaGVpZ2h0PSIyMiIgZmlsbD0iI2I5YTc4MyIvPjxwYXRoIGQ9Ik0yMDAgNzJWMTUwIiBzdHJva2U9IiNhZDliNzgiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjEwMCIgeT0iMjAwIiB3aWR0aD0iNTYiIGhlaWdodD0iNjQiIHJ4PSI2IiBmaWxsPSIjYmZhZDg5Ii8+PHJlY3QgeD0iMjQ0IiB5PSIyMDAiIHdpZHRoPSI1NiIgaGVpZ2h0PSI2NCIgcng9IjYiIGZpbGw9IiNiM2ExN2UiLz48cGF0aCBkPSJNMTAwIDIxNEgxNTZNMjQ0IDIxNEgzMDAiIHN0cm9rZT0iI2E4OTY2ZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9zdmc+Cg==", "sneaker": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC0yMCkiPjxwYXRoIGQ9Ik01OCAyNTJRNjYgMTg2IDEyOCAxODBMMTg2IDE3NlEyMTQgMTQ2IDI1MCAxNTRMMzAyIDIwNFEzNTAgMjE4IDM1MiAyNTJMMzUyIDI3MEw1NiAyNzBaIiBmaWxsPSIjZmRmZGZkIiBzdHJva2U9IiNkMmQyZDIiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik01OCAyNTJRNjYgMTg2IDEyOCAxODBMMTUwIDE3OVExMjAgMjIwIDEyOCAyNzBMNTYgMjcwWiIgZmlsbD0iI2VjZWNlYyIvPjxwYXRoIGQ9Ik0yMDAgMTg2TDIzNiAyMTRNMjE0IDE3NkwyNTAgMjA0TTIyOCAxNjhMMjYyIDE5NiIgc3Ryb2tlPSIjYzdjN2M3IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yOTAgMTk2TDMyMCAyMTRMMzE2IDIzNkwyODQgMjMwWiIgZmlsbD0iI2I5YmJiZiIvPjxwYXRoIGQ9Ik01MCAyNjJMMzYwIDI2MlEzNjQgMjkyIDM0MCAyOTRMNzAgMjk0UTQ2IDI5MiA1MCAyNjJaIiBmaWxsPSIjZTllOGUzIiBzdHJva2U9IiNjZGNkY2QiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik02MCAyODBIMzUwIiBzdHJva2U9IiNkNmQ1Y2YiIHN0cm9rZS13aWR0aD0iMyIvPjwvZz48L3N2Zz4K", "jacke": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTQwIDYyTDI2MCA2MkwyNzIgODBRMzM1IDEwMCAzNTIgMTY1TDM3MCAzMDBMMzI4IDMxMkwzMTAgMjAwTDMwNCAzNDJMOTYgMzQyTDkwIDIwMEw3MiAzMTJMMzAgMzAwTDQ4IDE2NVE2NSAxMDAgMTI4IDgwWiIgZmlsbD0iIzJjMmQzMSIvPjxnIHN0cm9rZT0iIzFjMWQyMCIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik05NiAxNTBRMjAwIDE2MiAzMDQgMTUwTTk0IDIwMFEyMDAgMjEyIDMwNiAyMDBNOTYgMjUwUTIwMCAyNjIgMzA0IDI1ME05OCAzMDBRMjAwIDMxMiAzMDIgMzAwIi8+PHBhdGggZD0iTTUwIDIwMEw4NCAyMDZNNDQgMjUwTDgwIDI1Nk0zNDAgMjA2TDM1NiAyMDBNMzI2IDI1NkwzNjIgMjUwIi8+PC9nPjxwYXRoIGQ9Ik0xNDAgNjJMMjYwIDYyTDI2MiAxMDBRMjAwIDExNCAxMzggMTAwWiIgZmlsbD0iIzNiM2M0MSIvPjxwYXRoIGQ9Ik0yMDAgMTA2VjM0MiIgc3Ryb2tlPSIjOGU5MDk2IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMzAgMzAwTDcyIDMxMkw2OSAzMjZMMjcgMzE0Wk0zNzAgMzAwTDMyOCAzMTJMMzMxIDMyNkwzNzMgMzE0WiIgZmlsbD0iIzFjMWQyMCIvPjwvc3ZnPgo=", "cap": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNOTIgMjM2UTk2IDEyOCAyMDAgMTIwUTMwNCAxMjggMzA4IDIzNloiIGZpbGw9IiMyYTJkMzMiLz48cGF0aCBkPSJNMjAwIDEyMFEyNTAgMTI0IDI3OCAxNjBRMzAwIDE5NiAzMDggMjM2SDI1MlEyNDggMTcwIDIwMCAxMjBaIiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMTIiLz48cGF0aCBkPSJNMjAwIDEyMFYyMzZNMTQ2IDEzMlExNjAgMTgwIDE2MCAyMzZNMjU0IDEzMlEyNDAgMTgwIDI0MCAyMzYiIHN0cm9rZT0iIzFjMWUyMiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTIyIiByPSI4IiBmaWxsPSIjMWMxZTIyIi8+PHBhdGggZD0iTTg0IDIzNkgzMTZRMzcyIDI0MCAzODAgMjYyUTMwMCAyNzYgMjAwIDI2OFExMzAgMjY2IDg0IDI1NFoiIGZpbGw9IiMzMzM2M2QiLz48cGF0aCBkPSJNMTUwIDE5NkgyNTAiIHN0cm9rZT0iI2Q3ZmYzYSIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==", "hemd": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTUwIDY0TDI1MCA2NEwzMzAgMTA0TDM2NiAzMDBMMzI2IDMxMkwzMDAgMTkwTDMwMCAzNDRMMTAwIDM0NEwxMDAgMTkwTDc0IDMxMkwzNCAzMDBMNzAgMTA0WiIgZmlsbD0iI2YzZjBlOCIvPjxwYXRoIGQ9Ik0zMDAgMTkwTDMwMCAzNDRMMjQwIDM0NEwyNTAgNjRMMzMwIDEwNEwzNjYgMzAwTDMyNiAzMTJaIiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuMDUiLz48ZyBzdHJva2U9IiM4ZmIwZDgiIHN0cm9rZS13aWR0aD0iNCIgb3BhY2l0eT0iLjgiPjxwYXRoIGQ9Ik0xMjAgOTBWMzQwTTE1MCA3MFYzNDRNMTgwIDcwVjM0NE0yMjAgNzBWMzQ0TTI1MCA3MFYzNDRNMjgwIDkwVjM0MCIvPjwvZz48cGF0aCBkPSJNMTUwIDY0TDIwMCAxMDRMMTgwIDEyOEwxNDAgODJaTTI1MCA2NEwyMDAgMTA0TDIyMCAxMjhMMjYwIDgyWiIgZmlsbD0iI2UyZGRkMCIvPjxwYXRoIGQ9Ik0yMDAgMTA0VjM0NCIgc3Ryb2tlPSIjZDZkMGMwIiBzdHJva2Utd2lkdGg9IjMiLz48ZyBmaWxsPSIjYmRiNmEzIj48Y2lyY2xlIGN4PSIyMDgiIGN5PSIxNTAiIHI9IjQiLz48Y2lyY2xlIGN4PSIyMDgiIGN5PSIyMDAiIHI9IjQiLz48Y2lyY2xlIGN4PSIyMDgiIGN5PSIyNTAiIHI9IjQiLz48Y2lyY2xlIGN4PSIyMDgiIGN5PSIzMDAiIHI9IjQiLz48L2c+PC9zdmc+Cg==", "tank": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTUwIDU0UTE2MCAxMTIgMjAwIDExNlEyNDAgMTEyIDI1MCA1NEwyODAgNThRMjc2IDEyMCAzMDAgMTYwTDMwNCAzNDZRMjAwIDM1OCA5NiAzNDZMMTAwIDE2MFExMjQgMTIwIDEyMCA1OFoiIGZpbGw9IiMyYTJiMzAiLz48cGF0aCBkPSJNMzAwIDE2MEwzMDQgMzQ2UTI2MCAzNTIgMjM2IDM1MkwyNTAgNTRMMjgwIDU4UTI3NiAxMjAgMzAwIDE2MFoiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4wNSIvPjxwYXRoIGQ9Ik0xNTAgNTRRMTYwIDExMiAyMDAgMTE2UTI0MCAxMTIgMjUwIDU0IiBzdHJva2U9IiMzYzNkNDQiIHN0cm9rZS13aWR0aD0iOCIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0xMjAgNThRMTI0IDEyMCAxMDAgMTYwTTI4MCA1OFEyNzYgMTIwIDMwMCAxNjAiIHN0cm9rZT0iIzNjM2Q0NCIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTE3MCAyMjBIMjMwIiBzdHJva2U9IiNkY2ZmN2QiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==", "jogger": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cGF0aCBkPSJNMTI4IDQ4TDI3MiA0OEwyODggMTE4UTMwMCAyMzAgMjkyIDMzMEwyMjAgMzM0TDIwNCAxNTBMMTk2IDE1MEwxODAgMzM0TDEwOCAzMzBRMTAwIDIzMCAxMTIgMTE4WiIgZmlsbD0iIzlhOWNhMiIvPjxwYXRoIGQ9Ik0yMDQgMTUwTDIyMCAzMzRMMjkyIDMzMFEzMDAgMjMwIDI4OCAxMThMMjcyIDQ4TDI0MiA0OFoiIGZpbGw9IiMwMDAiIG9wYWNpdHk9Ii4wNyIvPjxyZWN0IHg9IjEyOCIgeT0iNDgiIHdpZHRoPSIxNDQiIGhlaWdodD0iMjQiIHJ4PSI2IiBmaWxsPSIjOGE4YzkyIi8+PHBhdGggZD0iTTE5MCA3MlExODYgMTAwIDE3NiAxMTJNMjEwIDcyUTIxNCAxMDAgMjI0IDExMiIgc3Ryb2tlPSIjZjJmMmYyIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0xMDggMzI2TDE4MCAzMzBMMTc4IDM1NkwxMTAgMzUyWiBNMjIwIDMzMEwyOTIgMzI2TDI5MCAzNTJMMjIyIDM1NloiIGZpbGw9IiM3ZTgwODYiLz48cGF0aCBkPSJNMjAwIDc0VjE1MCIgc3Ryb2tlPSIjODY4ODhlIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4K"};
 const DBN='closet-for-profit-demo',ST='kv';
 const mem=new Map(),listeners=new Set();let idb=null,lsMode=false;
 const clone=v=>v==null?v:JSON.parse(JSON.stringify(v));
@@ -465,11 +469,12 @@ function askName(){return new Promise(res=>{
 /* ---------- Demo-Daten ---------- */
 function seed(me){
   const S=(p,v)=>setDoc(p,v),t0=Date.now();
-  const mine=[['s-hoodie','Oversized Hoodie','hoodie','grau','hoodie',4,0],['s-tshirt','Basic Tee','tshirt','schwarz','tshirt',6,1],['s-sweater','Strick-Sweater','sweater','navy','sweater',2,0],['s-jeans','Straight Jeans','hose','blau','jeans',7,0],['s-cargo','Cargohose','hose','beige','cargo',0,0],['s-sneaker','Weiße Sneaker','schuhe','weiss','sneaker',9,0],['s-jacke','Puffer Jacke','jacke','schwarz','jacke',3,0]];
-  mine.forEach(([id,name,cat,color,img,wears,l],n)=>S('u/'+me+'/items/'+id,{id,name,cat,color,img:SVG[img],imgId:'',laundry:!!l,wears,sample:true,created:t0-1e6-n*1000}));
+  const mine=[['s-hoodie','Oversized Hoodie','hoodie','grau','hoodie',4,0,'Hoodie'],['s-tshirt','Basic Tee','tshirt','schwarz','tshirt',6,1,'Regular'],['s-sweater','Strick-Sweater','sweater','navy','sweater',2,0,'Strick'],['s-jeans','Straight Jeans','hose','blau','jeans',7,0,'Jeans'],['s-cargo','Cargohose','hose','beige','cargo',0,0,'Cargohose'],['s-sneaker','Weiße Sneaker','schuhe','weiss','sneaker',9,0,'Sneaker'],['s-jacke','Puffer Jacke','jacke','schwarz','jacke',3,0,'Puffer'],['s-tank','Gym Tank','fitness','schwarz','tank',5,0,'Tanktop'],['s-jogger','Grey Jogger','hose','grau','jogger',8,0,'Jogginghose']];
+  mine.forEach(([id,name,cat,color,img,wears,l,sub],n)=>S('u/'+me+'/items/'+id,{id,name,cat,sub,color,img:SVG[img],imgId:'',laundry:!!l,wears,sample:true,created:t0-1e6-n*1000}));
   S('u/'+me+'/items/s-cargo',{...mem.get('u/'+me+'/items/s-cargo'),sale:{price:25,size:'M',note:'Nie getragen, passt mir zu weit.',active:true,at:t0-5e5}});
   S('u/'+me+'/outfits/s-o1',{id:'s-o1',name:'Clean Casual',occ:'Casual',items:['s-hoodie','s-jeans','s-sneaker'],wears:3,sample:true,created:t0-3e6});
   S('u/'+me+'/outfits/s-o2',{id:'s-o2',name:'Smart Monday',occ:'Business Casual',items:['s-sweater','s-cargo','s-sneaker'],wears:1,sample:true,created:t0-4e6});
+  S('u/'+me+'/outfits/s-o4',{id:'s-o4',name:'Leg Day',occ:'Sport',items:['s-tank','s-jogger','s-sneaker'],wears:4,sample:true,created:t0-6e6});
   S('u/'+me+'/outfits/s-o3',{id:'s-o3',name:'All Black',occ:'Date Night',items:['s-tshirt','s-jacke','s-jeans','s-sneaker'],wears:2,sample:true,created:t0-5e6});
   S('u/'+me+'/state/plan',{days:{[dayStr(1)]:{outfitId:'s-o3',wx:'regen',temp:6,worn:false}}});
   const friend=(id,name,its,ofs,planId,ratings)=>{
@@ -491,7 +496,7 @@ function seed(me){
   S('u/demo-jonas/wants/'+me+'--s-cargo',{owner:me,item:'s-cargo',at:t0});
 }
 
-/* ---------- Dealer (Demo, ohne KI-Server) ---------- */
+/* ---------- Stylist (Demo, ohne KI-Server) ---------- */
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function dealerLocal(prompt){
   let data={teile:[]};try{data=JSON.parse(prompt.split('Kleiderschrank-Daten: ')[1].split('\n\nBisheriges')[0])}catch(e){}
@@ -512,16 +517,22 @@ function dealerLocal(prompt){
   else if(/sport|gym|training|laufen|fitness/.test(msg))occ='Sport';
   const w=data.wetter_morgen||{};
   const cold=/regen|kalt|schnee|winter|frier/.test(msg)||w.art==='regen'||w.art==='schnee'||(typeof w.grad==='number'&&w.grad<=8);
-  const byCat=k=>ok.filter(t=>t.kategorie===k);
-  const anchors=ok.filter(t=>{const words=(t.name+' '+t.farbe).toLowerCase().split(/\s+/).filter(x=>x.length>3);return words.some(x=>msg.includes(x.replace(/e$/,'')))});
-  const pref={'Casual':['Hoodies','T-Shirts','Sweater'],'Business Casual':['Hemden','Sweater'],'Date Night':['Hemden','T-Shirts','Sweater'],'Party':['T-Shirts','Hemden'],'Sport':['Hoodies','T-Shirts']}[occ];
-  const has=(arr,k)=>arr.some(t=>t.kategorie===k);
-  const chosen=[...anchors.slice(0,2)];
-  const add=k=>{if(has(chosen,k))return;const c=byCat(k);if(c.length)chosen.push(pick(c))};
-  if(!['Hoodies','T-Shirts','Sweater','Hemden'].some(k=>has(chosen,k))){for(const k of pref){if(byCat(k).length){add(k);break}}if(!['Hoodies','T-Shirts','Sweater','Hemden'].some(k=>has(chosen,k)))['Hoodies','T-Shirts','Sweater','Hemden'].forEach(k=>!['Hoodies','T-Shirts','Sweater','Hemden'].some(x=>has(chosen,x))&&add(k))}
-  add('Hosen');add('Schuhe');if(cold)add('Jacken');
+  const TOP=t=>['Hoodies','T-Shirts','Sweater','Hemden','Tanktops'].includes(t.kategorie)||(t.kategorie==='Fitness'&&['Shirt','Tanktop','Thermo'].includes(t.art));
+  const PANTS=t=>t.kategorie==='Hosen'||(t.kategorie==='Fitness'&&['Jogginghose','Shorts','Leggings'].includes(t.art));
+  const JACK=t=>t.kategorie==='Jacken'||(t.kategorie==='Fitness'&&t.art==='Jacke');
+  const P={'Casual':{top:['Hoodies','T-Shirts','Sweater'],pants:['Jeans','Cargohose','Jogginghose','Chino']},
+    'Business Casual':{top:['Hemden','Sweater'],pants:['Anzugshose','Chino','Jeans']},
+    'Date Night':{top:['Hemden','T-Shirts','Sweater'],pants:['Jeans','Chino','Cargohose']},
+    'Party':{top:['T-Shirts','Hemden','Tanktops'],pants:['Jeans','Cargohose']},
+    'Sport':{top:['Fitness','Tanktops','T-Shirts','Hoodies'],pants:['Fitness','Jogginghose','Shorts']}}[occ];
+  const prefPick=(pool,keys,field)=>{for(const k of keys){const c=pool.filter(t=>(field==='art'?(k==='Fitness'?t.kategorie==='Fitness':t.art===k):t.kategorie===k));if(c.length)return pick(c)}return pool.length?pick(pool):null};
+  const anchors=ok.filter(t=>{const words=(t.name+' '+t.farbe+' '+(t.art||'')).toLowerCase().split(/\s+/).filter(x=>x.length>3);return words.some(x=>msg.includes(x.replace(/e$/,'')))});
+  let top=anchors.find(TOP)||prefPick(ok.filter(TOP),P.top,'kat');
+  let hose=anchors.find(PANTS)||prefPick(ok.filter(PANTS),P.pants,'art');
+  let sch=anchors.find(t=>t.kategorie==='Schuhe')||prefPick(ok.filter(t=>t.kategorie==='Schuhe'),occ==='Business Casual'?['Business','Boots','Sneaker']:['Sneaker'],'art');
+  let jk=cold||anchors.some(JACK)?(anchors.find(JACK)||prefPick(ok.filter(JACK),occ==='Sport'?['Fitness']:['Puffer','Mantel','Bomber'],'art')):null;
+  const chosen=[top,hose,sch,jk,...anchors.filter(a=>![top,hose,sch,jk].includes(a))].filter(Boolean).slice(0,6);
   if(chosen.length<2)return {reply:'Dein Closet ist noch zu leer, damit ich was Gescheites bauen kann. Lad Oberteile, Hosen und Schuhe hoch, dann liefere ich.',fit:null,sell:[]};
-  const top=chosen.find(t=>['Hoodies','T-Shirts','Sweater','Hemden'].includes(t.kategorie)),hose=chosen.find(t=>t.kategorie==='Hosen'),sch=chosen.find(t=>t.kategorie==='Schuhe'),jk=chosen.find(t=>t.kategorie==='Jacken');
   const parts=[top&&('den '+top.name),hose&&('die '+hose.name),sch&&('die '+sch.name)].filter(Boolean);
   const list=parts.length>1?parts.slice(0,-1).join(', ')+' und '+parts[parts.length-1]:parts[0]||'das hier';
   const open=pick(['Safe. ','Okay hör zu. ','Easy. ','Bro, ']);
@@ -581,7 +592,9 @@ window.claude={use:async name=>{await ready;return caps[name]||null}};
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CATS=[['hoodie','Hoodies','#e5e1ff'],['sweater','Sweater','#dce6ff'],['tshirt','T-Shirts','#ffe2d3'],['hemd','Hemden','#fff0c2'],['hose','Hosen','#d4ebfb'],['jacke','Jacken','#ece5da'],['schuhe','Schuhe','#ffdeee'],['acc','Accessoires','#efe0ff']];
+const CATS=[['hoodie','Hoodies','#e5e1ff'],['sweater','Sweater','#dce6ff'],['tshirt','T-Shirts','#ffe2d3'],['tank','Tanktops','#e9f8cf'],['hemd','Hemden','#fff0c2'],['hose','Hosen','#d4ebfb'],['jacke','Jacken','#ece5da'],['fitness','Fitness','#c9eefc'],['schuhe','Schuhe','#ffdeee'],['acc','Accessoires','#efe0ff']];
+const SUBS={hoodie:['Hoodie','Zip-Hoodie'],sweater:['Crewneck','Strick','Half-Zip','Rollkragen'],tshirt:['Oversize','Regular','Slim'],tank:['Tanktop','Muscle Shirt','Stringer'],hemd:['Hemd','Overshirt','Polo'],hose:['Jeans','Jogginghose','Cargohose','Chino','Anzugshose','Shorts'],jacke:['Puffer','Bomber','Windbreaker','Mantel','Jeansjacke','Lederjacke'],fitness:['Shirt','Tanktop','Jacke','Thermo','Jogginghose','Shorts','Leggings'],schuhe:['Sneaker','Boots','Slides','Business'],acc:['Cap','Beanie','Tasche','Schmuck','Gürtel','Socken']};
+const kindOf=it=>it.sub&&(SUBS[it.cat]||[]).includes(it.sub)?(it.cat==='fitness'?'Fitness-'+it.sub:it.sub):catName(it.cat);
 const COLORS=[['schwarz','Schwarz','#141416'],['weiss','Weiß','#ffffff'],['grau','Grau','#a4a6aa'],['beige','Beige','#d9c8a5'],['braun','Braun','#7a5536'],['navy','Navy','#28346a'],['blau','Blau','#4a73b0'],['gruen','Grün','#56804e'],['rot','Rot','#c8322f'],['rosa','Rosa','#f2b6c8'],['gelb','Gelb','#f2cf45'],['lila','Lila','#7d5ba6'],['bunt','Bunt','conic-gradient(#e94b4b,#f2cf45,#56b36b,#4a73b0,#a45bd1,#e94b4b)']];
 const OCC=[['Casual','#dcff7d'],['Business Casual','#c3ccff'],['Date Night','#ff9ec7'],['Party','#ffb68f'],['Sport','#9de6ff']];
 const EXTRA=['#f6e77a','#c8f0d8','#e4c9ff','#ffd2a8'];
@@ -603,7 +616,7 @@ let db=null,assets=null,U=null,me='local',isOwner=false,mode='db',failed=false;
 let body={};let items=new Map(),outfits=new Map(),plan={days:{}},myFriends=new Map(),myRatings=new Map(),myWants=new Map();
 let users=new Map();const addedMe=new Set(),fd=new Map(),rOn=new Map(),wOn=new Map(),names={};
 const ready={i:false,o:false,p:false};const allReady=()=>ready.i&&ready.o&&ready.p;
-const F={cat:'all',color:null,q:'',hideL:false};
+const F={cat:'all',sub:'',color:null,q:'',hideL:false};
 let day=1,mTab=0;const openOcc=new Set();let occInit=false;
 
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -722,18 +735,20 @@ function hero(r){
 /* ---------- Closet ---------- */
 function cardHTML(it){
   const s=src(it);
-  return '<button class="card'+(it.laundry?' washing':'')+'" data-item="'+esc(it.id)+'"><div class="ph" style="background:'+tileOf(it.cat)+'">'+(s?'<img src="'+esc(s)+'" alt="" loading="lazy">':'')+(it.laundry?'<span class="tag">'+DROP+'Wäsche</span>':'')+(it.sale&&it.sale.active?'<span class="price">'+esc(euro(it.sale.price))+'</span>':'')+'</div><div class="meta"><b>'+esc(it.name)+'</b><span><i class="dot" style="background:'+colBg(it.color)+'"></i>'+esc(catName(it.cat))+' · '+(it.wears||0)+'× getragen</span></div></button>';
+  return '<button class="card'+(it.laundry?' washing':'')+'" data-item="'+esc(it.id)+'"><div class="ph" style="background:'+tileOf(it.cat)+'">'+(s?'<img src="'+esc(s)+'" alt="" loading="lazy">':'')+(it.laundry?'<span class="tag">'+DROP+'Wäsche</span>':'')+(it.sale&&it.sale.active?'<span class="price">'+esc(euro(it.sale.price))+'</span>':'')+'</div><div class="meta"><b>'+esc(it.name)+'</b><span><i class="dot" style="background:'+colBg(it.color)+'"></i>'+esc(kindOf(it))+' · '+(it.wears||0)+'× getragen</span></div></button>';
 }
 function rCloset(){
   const all=sortedItems();const cnt=k=>all.filter(i=>i.cat===k).length;
   $('#cats').innerHTML=[['all','Alle',all.length],...CATS.map(c=>[c[0],c[1],cnt(c[0])])].map(([k,n,c])=>'<button class="chip" data-cat="'+k+'" aria-pressed="'+(F.cat===k)+'">'+n+' <small>'+c+'</small></button>').join('');
+  const sl=SUBS[F.cat];if(F.sub&&!(sl||[]).includes(F.sub))F.sub='';
+  $('#subs').hidden=!sl;$('#subs').innerHTML=sl?[['','Alle '+catName(F.cat)],...sl.map(x=>[x,x])].map(([k,n])=>'<button class="chip sub" data-sub="'+esc(k)+'" aria-pressed="'+(F.sub===k)+'">'+esc(n)+(k?' <small>'+all.filter(i=>i.cat===F.cat&&i.sub===k).length+'</small>':'')+'</button>').join(''):'';
   const used=COLORS.filter(c=>all.some(i=>i.color===c[0]));
   $('#cols').innerHTML=used.map(c=>'<button class="dotb" data-color="'+c[0]+'" aria-pressed="'+(F.color===c[0])+'" title="'+c[1]+'" aria-label="'+c[1]+'" style="background:'+c[2]+'"></button>').join('')+(F.color?'<button class="chip" data-color="">Alle Farben</button>':'');
   const samples=all.filter(i=>i.sample).length;
   $('#sampleBanner').innerHTML=samples?'<div class="banner"><span>Die gezeichneten Teile sind Beispiele zum Ausprobieren.</span><button class="btn ghost sm" data-go="profil">Entfernen im Profil</button></div>':'';
   if(!all.length){$('#grid').innerHTML='<div class="empty" style="grid-column:1/-1"><h3 class="disp">Closet ist leer</h3><p>Leg ein Teil flach auf einen hellen Untergrund, mach ein Foto und füg es hinzu.</p><button class="btn lime" data-act="add">+ Erstes Teil</button></div>';return}
   const q=F.q.trim().toLowerCase();
-  const list=all.filter(i=>(F.cat==='all'||i.cat===F.cat)&&(!F.color||i.color===F.color)&&(!F.hideL||!i.laundry)&&(!q||(i.name+' '+catName(i.cat)+' '+((col(i.color)||[])[1]||'')).toLowerCase().includes(q)));
+  const list=all.filter(i=>(F.cat==='all'||i.cat===F.cat)&&(!F.sub||i.sub===F.sub)&&(!F.color||i.color===F.color)&&(!F.hideL||!i.laundry)&&(!q||(i.name+' '+catName(i.cat)+' '+(i.sub||'')+' '+((col(i.color)||[])[1]||'')).toLowerCase().includes(q)));
   $('#grid').innerHTML=list.length?list.map(cardHTML).join(''):'<p class="none" style="grid-column:1/-1">Nichts gefunden.</p>';
 }
 
@@ -764,7 +779,7 @@ function warnings(o,p){
   if(wx==='regen'&&!has('jacke'))out.push('Regen angesagt: nimm besser eine Jacke mit.');
   if(wx==='schnee'&&!has('jacke'))out.push('Schnee angesagt: ohne Jacke wird es kalt.');
   if(typeof t==='number'&&t<=8&&!has('jacke')&&wx!=='regen'&&wx!=='schnee')out.push('Nur '+t+'°: eine Jacke wäre gut.');
-  if(typeof t==='number'&&t>=24&&(has('hoodie')||has('sweater')||has('jacke')))out.push(t+'° ist ziemlich warm für Hoodie, Sweater oder Jacke.');
+  if(typeof t==='number'&&t>=24&&(has('hoodie')||has('sweater')||has('jacke')||its.some(i=>i.cat==='fitness'&&i.sub==='Thermo')))out.push(t+'° ist ziemlich warm für Hoodie, Sweater oder Jacke.');
   return out;
 }
 function rPlan(){
@@ -854,7 +869,7 @@ function rMarkt(){
 const profit=()=>[...items.values()].filter(i=>i.sold).reduce((s,i)=>s+(+(i.sale&&i.sale.price)||0),0);
 function listingSheet(f,iid){
   const d=fd.get(f);const i=d&&d.items.get(iid);if(!i||!i.sale)return;const s=src(i);const w=myWants.has(f+'--'+iid);
-  openSheet('<h2 class="disp">'+esc(i.name)+'</h2><div class="pv'+(isSvg(i)?' svg':'')+'" style="background:'+tileOf(i.cat)+'">'+(s?'<img src="'+esc(s)+'" alt="">':'')+'</div><div class="bigprice">'+esc(euro(i.sale.price))+'</div><p class="hint">'+esc(catName(i.cat))+(i.sale.size?' · Größe '+esc(i.sale.size):'')+' · '+(i.wears||0)+'× getragen</p>'+(i.sale.note?'<p style="margin:10px 0 0">'+esc(i.sale.note)+'</p>':'')+
+  openSheet('<h2 class="disp">'+esc(i.name)+'</h2><div class="pv'+(isSvg(i)?' svg':'')+'" style="background:'+tileOf(i.cat)+'">'+(s?'<img src="'+esc(s)+'" alt="">':'')+'</div><div class="bigprice">'+esc(euro(i.sale.price))+'</div><p class="hint">'+esc(kindOf(i))+(i.sale.size?' · Größe '+esc(i.sale.size):'')+' · '+(i.wears||0)+'× getragen</p>'+(i.sale.note?'<p style="margin:10px 0 0">'+esc(i.sale.note)+'</p>':'')+
     (fitNote(i,i.sale.size)?'<p style="margin:12px 0 0;background:var(--card);border-radius:14px;padding:10px 14px;font-weight:600;font-size:14px">'+esc(fitNote(i,i.sale.size))+'</p>':(i.sale.size&&!(body.height||body.shoe)?'<p class="hint">Trag im Profil deine Maße ein, dann siehst du hier, ob es dir passt.</p>':''))+
     '<div class="seller">'+av(f)+esc(nm(f))+'</div><div class="foot"><span class="hint" style="max-width:30ch">Tipp „Will ich“, dann sieht '+esc(first(f))+' das. Den Deal macht ihr direkt untereinander aus.</span><button class="btn '+(w?'ghost':'lime')+'" id="wantB">'+(w?'Doch nicht':'Will ich')+'</button></div>',i.name);
   $('#wantB').addEventListener('click',()=>{toggleWant(f,iid);closeSheet()});
@@ -905,7 +920,7 @@ function bodyBox(){
   const m=mySizes(),has=body.height||body.weight;
   const cell=(v,l)=>'<div style="background:var(--bg);border-radius:16px;padding:10px 12px"><b style="display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(18px,5.4vw,28px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(v)+'</b><span style="font-size:13px;color:var(--mute);font-weight:600">'+l+'</span></div>';
   let h='<div class="box" style="margin-top:16px"><div class="sec" style="margin:0 0 12px"><h2 class="disp" style="font-size:28px">Meine Maße</h2><button class="btn lime sm" data-act="body">'+(has?'Bearbeiten':'Eintragen')+'</button></div>';
-  if(!has)return h+'<p class="none">Trag Größe, Gewicht und Passform ein. Dann bekommst du eine Größenempfehlung, im Markt siehst du, ob ein Teil dir passt, und Dealer kennt deine Größen.</p><p class="hint">Nur auf diesem Gerät gespeichert, niemand sonst sieht das.</p></div>';
+  if(!has)return h+'<p class="none">Trag Größe, Gewicht und Passform ein. Dann bekommst du eine Größenempfehlung, im Markt siehst du, ob ein Teil dir passt, und der Stylist kennt deine Größen.</p><p class="hint">Nur auf diesem Gerät gespeichert, niemand sonst sieht das.</p></div>';
   h+='<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">'+cell(body.height?body.height+' cm':'–','Größe')+cell(body.weight?String(body.weight).replace('.',',')+' kg':'–','Gewicht')+cell((FITS.find(f=>f[0]===body.fit)||[,'Regular'])[1],'Passform')+'</div>';
   h+='<div class="fl" style="margin-top:16px">Größenberatung</div><div class="chips wrap" style="margin-top:6px">'+
     '<span class="chip">Oberteile <b>'+esc(m.top||'–')+'</b>'+(m.auto.top?' <small>Empfehlung</small>':'')+'</span>'+
@@ -919,7 +934,7 @@ function bodyBox(){
 function bodySheet(){
   let fit=body.fit||'regular',top=body.top||'';
   const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:null};
-  openSheet('<h2 class="disp">Meine Maße</h2><p class="hint" style="margin-top:-8px">Nur für dich sichtbar. Wird genutzt für Größenberatung, den Markt und Dealer.</p>'+
+  openSheet('<h2 class="disp">Meine Maße</h2><p class="hint" style="margin-top:-8px">Nur für dich sichtbar. Wird genutzt für Größenberatung, den Markt und den Stylist.</p>'+
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="fl">Größe in cm<input id="bh" class="inp" type="text" inputmode="numeric" value="'+esc(body.height||'')+'" placeholder="z. B. 180" autocomplete="off"></label><label class="fl">Gewicht in kg<input id="bw" class="inp" type="text" inputmode="decimal" value="'+esc(body.weight?String(body.weight).replace('.',','):'')+'" placeholder="z. B. 75" autocomplete="off"></label></div>'+
     '<div class="fl">Passform, die du magst<div class="chips wrap" id="fitPick">'+FITS.map(f=>'<button class="chip" data-v="'+f[0]+'" aria-pressed="'+(fit===f[0])+'">'+f[1]+'</button>').join('')+'</div></div>'+
     '<div class="fl" style="margin-top:22px">Deine Größen, falls du sie kennst</div><div class="fl" style="margin-top:6px;font-weight:600">Oberteile<div class="chips wrap" id="topPick"><button class="chip" data-v="" aria-pressed="'+(!top)+'">Automatisch</button>'+SIZES.map(z=>'<button class="chip" data-v="'+z+'" aria-pressed="'+(top===z)+'">'+z+'</button>').join('')+'</div></div>'+
@@ -1024,7 +1039,7 @@ const toBlob=(cv,q)=>new Promise(r=>cv.toBlob(r,'image/jpeg',q));
 /* ---------- Teil anlegen / bearbeiten ---------- */
 function itemSheet(it){
   const isNew=!it;it=it||{};
-  let cat=it.cat||'',color=it.color||'',laundry=!!it.laundry,wears=it.wears||0,bmp=null,out=null,confirmDel=false;
+  let cat=it.cat||'',sub=it.sub||'',color=it.color||'',laundry=!!it.laundry,wears=it.wears||0,bmp=null,out=null,confirmDel=false;
   const s=src(it),inOut=[...outfits.values()].filter(o=>(o.items||[]).includes(it.id)).length;
   openSheet('<h2 class="disp">'+(isNew?'Neues Teil':'Teil bearbeiten')+'</h2>'+
   '<div class="pv'+(isSvg(it)?' svg':'')+'" id="pv" style="background:'+tileOf(cat)+'">'+(s?'<img src="'+esc(s)+'" alt="">':'<label class="drop" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto aufnehmen oder auswählen</label>')+(s?'<label class="pvbtn" for="file">Neues Foto</label>':'')+'</div>'+
@@ -1032,10 +1047,13 @@ function itemSheet(it){
   '<div class="opts" id="bgOpts" hidden><label class="sw"><input type="checkbox" id="bgOn" checked> Shop-Look: Hintergrund weg</label><label class="rg">Stärke der Freistellung<input type="range" id="tol" min="8" max="80" value="34"></label><p class="hint">Klappt am besten, wenn das Teil flach auf einem hellen, einfarbigen Untergrund liegt. Wird zu viel weggeschnitten, Regler nach links.</p></div>'+
   '<label class="fl">Name<input id="nm" class="inp" type="text" value="'+esc(it.name||'')+'" placeholder="z. B. Oversized Hoodie grau" autocomplete="off"></label>'+
   '<div class="fl">Kategorie<div class="chips wrap" id="catPick">'+CATS.map(c=>'<button class="chip" data-v="'+c[0]+'" aria-pressed="'+(cat===c[0])+'">'+c[1]+'</button>').join('')+'</div></div>'+
+  '<div class="fl" id="subWrap" hidden>Art<div class="chips wrap" id="subPick"></div></div>'+
   '<div class="fl">Farbe<div class="dots big" id="colPick">'+COLORS.map(c=>'<button class="dotb" data-v="'+c[0]+'" aria-pressed="'+(color===c[0])+'" title="'+c[1]+'" aria-label="'+c[1]+'" style="background:'+c[2]+'"></button>').join('')+'</div></div>'+
   (isNew?'':'<div class="inline"><label class="sw" style="color:var(--ink)"><input type="checkbox" id="lnd"'+(laundry?' checked':'')+'> In der Wäsche</label><div class="stepper"><span style="color:var(--mute)">Getragen</span><button data-w="-1" aria-label="Weniger">−</button><b id="wc">'+wears+'</b><button data-w="1" aria-label="Mehr">+</button></div></div><p class="hint">In '+inOut+' '+(inOut===1?'Fit':'Fits')+(it.lastWorn?' · zuletzt getragen am '+esc(new Date(it.lastWorn+'T12:00').toLocaleDateString('de-DE')):'')+(it.sale&&it.sale.active?' · im Markt für '+esc(euro(it.sale.price)):'')+'</p>')+
   '<div class="foot">'+(isNew?'<span></span>':'<div class="acts"><button class="btn danger" id="delIt">Löschen</button><button class="btn ghost" id="sellIt">'+(it.sale&&it.sale.active?'Angebot':'Verkaufen')+'</button></div>')+'<button class="btn pri" id="saveIt">Speichern</button></div>',isNew?'Neues Teil':'Teil bearbeiten');
-  pickGroup($('#catPick'),v=>{cat=v;$('#pv').style.background=tileOf(v)});pickGroup($('#colPick'),v=>color=v);
+  const drawSubs=()=>{const l=SUBS[cat];$('#subWrap').hidden=!l;if(!l||!l.includes(sub))sub='';$('#subPick').innerHTML=(l||[]).map(x=>'<button class="chip" data-v="'+esc(x)+'" aria-pressed="'+(sub===x)+'">'+esc(x)+'</button>').join('')};drawSubs();
+  pickGroup($('#subPick'),v=>{sub=sub===v?'':v;drawSubs()});
+  pickGroup($('#catPick'),v=>{cat=v;$('#pv').style.background=tileOf(v);drawSubs()});pickGroup($('#colPick'),v=>color=v);
   const run=()=>{if(!bmp)return;out=shopLook(bmp,$('#bgOn').checked,+$('#tol').value);$('#pv').classList.remove('svg');$('#pv').innerHTML='<img src="'+out.toDataURL('image/jpeg',.8)+'" alt="Vorschau"><label class="pvbtn" for="file">Neues Foto</label>'};
   $('#file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{bmp=await loadBmp(f);$('#bgOpts').hidden=false;run()}catch(err){toast('Das Foto konnte nicht geöffnet werden')}});
   $('#bgOn').addEventListener('change',run);
@@ -1062,9 +1080,9 @@ function itemSheet(it){
         else{const sm=document.createElement('canvas');sm.width=sm.height=480;sm.getContext('2d').drawImage(out,0,0,480,480);img=sm.toDataURL('image/jpeg',.8);imgId='';sample=false}
       }
     }catch(err){btn.disabled=false;btn.textContent='Speichern';toast('Foto-Upload hat nicht geklappt');return}
-    const name=$('#nm').value.trim().slice(0,60)||(catName(cat).replace(/s$/,'')+(color?' '+col(color)[1].toLowerCase():''));
+    const name=$('#nm').value.trim().slice(0,60)||((sub?(cat==='fitness'?'Fitness-'+sub:sub):catName(cat).replace(/s$/,''))+(color?' '+col(color)[1].toLowerCase():''));
     const cur=items.get(it.id)||it;
-    put('items',{...cur,id:it.id||uid(),name,cat,color,img,imgId,laundry,wears,sample,created:it.created||Date.now()});
+    put('items',{...cur,id:it.id||uid(),name,cat,sub,color,img,imgId,laundry,wears,sample,created:it.created||Date.now()});
     closeSheet();toast(isNew?'Teil hinzugefügt':'Gespeichert');
   });
 }
@@ -1131,7 +1149,8 @@ document.addEventListener('click',e=>{
   if(d.fl){const [f,i]=d.fl.split('|');listingSheet(f,i);return}
   if(t.closest('#sb'))return;
   if(d.sell&&items.has(d.sell)){sellSheet(items.get(d.sell));return}
-  if(d.cat){F.cat=d.cat;rCloset();return}
+  if(d.cat){F.cat=d.cat;F.sub='';rCloset();return}
+  if(d.sub!==undefined&&t.closest('#subs')){F.sub=d.sub;rCloset();return}
   if(d.color!==undefined){F.color=d.color&&F.color!==d.color?d.color:null;rCloset();return}
   if(d.occ!==undefined){openOcc.has(d.occ)?openOcc.delete(d.occ):openOcc.add(d.occ);rFits();return}
   if(d.wx){setP(day,{wx:P(day).wx===d.wx?null:d.wx});return}
@@ -1159,7 +1178,7 @@ $('#hideL').addEventListener('change',e=>{F.hideL=e.target.checked;rCloset()});
 addEventListener('hashchange',()=>{closeSheet();render()});
 
 /* ---------- Intro: Kleiderschrank öffnet sich ---------- */
-const SPOTS=[['jacke','j','hang'],['hoodie','h','hang'],['hemd','s','hang'],['sweater','w',''],['tshirt','t',''],['hose','p',''],['schuhe','f','drawer'],['acc','a','drawer']];
+const SPOTS=[['jacke','j','hang'],['hoodie','h','hang'],['hemd','s','hang'],['sweater','w',''],['tshirt','t',''],['tank','k',''],['hose','p',''],['fitness','x',''],['schuhe','f','drawer'],['acc','a','drawer']];
 let introOpen=false;
 function renderIntro(){
   if(!introOpen)return;
@@ -1180,12 +1199,12 @@ function hideIntro(){
 }
 $('#intro').addEventListener('click',e=>{
   const s=e.target.closest('[data-spot]'),b=e.target.closest('[data-intro]');
-  if(s){const w=$('.ward').getBoundingClientRect(),r=s.getBoundingClientRect();$('.ward').style.transformOrigin=((r.left+r.width/2-w.left)/w.width*100)+'% '+((r.top+r.height/2-w.top)/w.height*100)+'%';F.cat=s.dataset.spot;hideIntro();if(route()!=='closet')location.hash='closet';else render();return}
-  if(b){F.cat='all';hideIntro();if(b.dataset.intro==='dealer')openDealer();else if(route()!=='closet')location.hash='closet';else render()}
+  if(s){const w=$('.ward').getBoundingClientRect(),r=s.getBoundingClientRect();$('.ward').style.transformOrigin=((r.left+r.width/2-w.left)/w.width*100)+'% '+((r.top+r.height/2-w.top)/w.height*100)+'%';F.cat=s.dataset.spot;F.sub='';hideIntro();if(route()!=='closet')location.hash='closet';else render();return}
+  if(b){F.cat='all';F.sub='';hideIntro();if(b.dataset.intro==='dealer')openDealer();else if(route()!=='closet')location.hash='closet';else render()}
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&introOpen)hideIntro()});
 
-/* ---------- Dealer: KI-Stylist mit Stimme ---------- */
+/* ---------- Stylist: KI-Stylist mit Stimme ---------- */
 let sampleFn=null,tts=null,dict=null,dealerSpeak=true,dealerBusy=false,micOn=false;const dlog=[];
 const DEALER_AV='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#d8c8ff"/><path d="M9 48c0-6 3.5-9.5 7-10.5-3.5-3.5-5.5-8.5-5.5-14.5C10.5 13 16.5 5.5 24 5.5S37.5 13 37.5 23c0 6-2 11-5.5 14.5 3.5 1 7 4.5 7 10.5z" fill="#1d1b26"/><path d="M16 11q8-4.5 16 0M13 16q11-5.5 22 0M12.5 33q11.5 4 23 0" stroke="#34303f" stroke-width="1.6" fill="none"/><rect x="13.5" y="19.5" width="21" height="9" rx="4.5" fill="#f3d6c6"/><path d="M15 21.5q4.5-1.6 7.5 0M25.5 21.5q4.5-1.6 7.5 0" stroke="#d9b4a2" stroke-width="1" fill="none"/><ellipse cx="19.5" cy="24.4" rx="2.8" ry="2.1" fill="#fff"/><ellipse cx="28.5" cy="24.4" rx="2.8" ry="2.1" fill="#fff"/><circle cx="20.1" cy="24.5" r="1.4" fill="#2a1d14"/><circle cx="29.1" cy="24.5" r="1.4" fill="#2a1d14"/><rect x="29" y="36" width="6" height="3" rx="1" fill="#dcff7d"/></svg>';
 const QUICK=['Was zieh ich morgen an?','Fit für Date Night','Welche Größe hab ich?','Was soll ich verkaufen?'];
@@ -1204,21 +1223,21 @@ const QUICK=['Was zieh ich morgen an?','Fit für Date Night','Welche Größe hab
 function dealerData(){
   const p1=P(1);
   return {heute:dayStr(0),wetter_morgen:p1.wx||p1.temp!==undefined?{art:p1.wx||'unbekannt',grad:p1.temp}:null,
-    teile:sortedItems().map(i=>({id:i.id,name:i.name,kategorie:catName(i.cat),farbe:(col(i.color)||[])[1]||'',waesche:!!i.laundry,getragen:i.wears||0,im_verkauf:!!(i.sale&&i.sale.active)})),
+    teile:sortedItems().map(i=>({id:i.id,name:i.name,kategorie:catName(i.cat),art:i.sub||'',farbe:(col(i.color)||[])[1]||'',waesche:!!i.laundry,getragen:i.wears||0,im_verkauf:!!(i.sale&&i.sale.active)})),
     fits:[...outfits.values()].map(o=>({name:o.name,anlass:o.occ||'Casual',teile:o.items})),
     masse:(()=>{const m=mySizes();return {koerpergroesse_cm:body.height||null,passform:body.fit||'regular',groessen:{oberteil:m.top||null,hose:m.W?'W'+m.W+'/L'+m.L:null,schuhe:m.shoe||null}}})()};
 }
 function dealerPrompt(msg){
-  return 'Du bist "Dealer", der persönliche Style-Plug in der Streetwear-App Closet for Profit. Du redest Deutsch, locker und selbstbewusst wie ein cooler Verkäufer aus einem Streetwear-Store: kurz (1 bis 3 Sätze), etwas Slang, keine Emojis, kein Markdown.\n'+
-  'Regeln: Stell Outfits NUR aus den Teilen in "teile" zusammen und nutze exakt deren id. Ein Fit hat meist Oberteil, Hose und Schuhe, bei Kälte, Regen oder Schnee eine Jacke. Teile mit waesche=true nimmst du nicht. Denk an Wetter und Anlass. Fragt jemand, was er verkaufen soll, schlag Teile vor, die selten oder nie getragen wurden. Fragt jemand nach seiner Größe, nutze "masse"; fehlen Maße, sag, dass er sie im Profil eintragen soll. Fehlt etwas im Schrank, sag es ehrlich.\n'+
+  return 'Du bist "Stylist", der persönliche Style-Plug in der Streetwear-App Closet for Profit. Du redest Deutsch, locker und selbstbewusst wie ein cooler Verkäufer aus einem Streetwear-Store: kurz (1 bis 3 Sätze), etwas Slang, keine Emojis, kein Markdown.\n'+
+  'Regeln: Stell Outfits NUR aus den Teilen in "teile" zusammen und nutze exakt deren id. Ein Fit hat meist Oberteil, Hose und Schuhe; nutze "art" (z. B. Anzugshose fürs Büro, Fitness-Teile für Sport), bei Kälte, Regen oder Schnee eine Jacke. Teile mit waesche=true nimmst du nicht. Denk an Wetter und Anlass. Fragt jemand, was er verkaufen soll, schlag Teile vor, die selten oder nie getragen wurden. Fragt jemand nach seiner Größe, nutze "masse"; fehlen Maße, sag, dass er sie im Profil eintragen soll. Fehlt etwas im Schrank, sag es ehrlich.\n'+
   'Antworte NUR mit JSON in genau dieser Form: {"reply":"dein Text","fit":{"name":"kurzer Fit-Name","anlass":"Casual|Business Casual|Date Night|Party|Sport oder eigener","teile":["id"]} oder null,"sell":["id"]}\n\n'+
-  'Kleiderschrank-Daten: '+JSON.stringify(dealerData())+'\n\nBisheriges Gespräch:\n'+dlog.slice(-8).map(m=>(m.who==='me'?'User: ':'Dealer: ')+m.text).join('\n')+'\n\nNeue Nachricht vom User: '+msg;
+  'Kleiderschrank-Daten: '+JSON.stringify(dealerData())+'\n\nBisheriges Gespräch:\n'+dlog.slice(-8).map(m=>(m.who==='me'?'User: ':'Stylist: ')+m.text).join('\n')+'\n\nNeue Nachricht vom User: '+msg;
 }
 function drawDealer(){
   const box=$('#msgs');if(!box)return;
-  box.innerHTML=(dlog.length?'':'<div class="msg d">Yo, ich bin Dealer. Sag mir, wohin du gehst oder wie das Wetter ist, und ich stell dir was aus deinem Closet zusammen.</div>')+dlog.map((m,n)=>{
+  box.innerHTML=(dlog.length?'':'<div class="msg d">Yo, ich bin dein Stylist. Sag mir, wohin du gehst oder wie das Wetter ist, und ich stell dir was aus deinem Closet zusammen.</div>')+dlog.map((m,n)=>{
     if(m.who==='me')return '<div class="msg me">'+esc(m.text)+'</div>';
-    if(m.wait)return '<div class="msg d wait">Dealer checkt deinen Schrank…</div>';
+    if(m.wait)return '<div class="msg d wait">Dein Stylist checkt deinen Schrank…</div>';
     let h='<div class="msg d">'+esc(m.text)+'</div>';
     if(m.fit){const o={items:m.fit.teile};h+='<div class="sug">'+collage(o)+'<b>'+esc(m.fit.name)+' · <span style="color:var(--mute);font-weight:600">'+esc(m.fit.anlass)+'</span></b><div class="acts"><button class="btn lime sm" data-dfit="'+n+'" data-plan="1">Für morgen planen</button><button class="btn ghost sm" data-dfit="'+n+'">Als Fit speichern</button></div></div>'}
     if(m.sell&&m.sell.length)h+='<div class="sug"><div class="rows">'+m.sell.map(id=>{const i=items.get(id);return i?'<div class="r">'+thumb(i)+'<div><b>'+esc(i.name)+'</b><em>'+(i.wears||0)+'× getragen</em></div><button class="btn lime sm" data-dsell="'+esc(id)+'">Verkaufen</button></div>':''}).join('')+'</div></div>';
@@ -1227,12 +1246,12 @@ function drawDealer(){
   const pnl=ov.querySelector('.panel');pnl.scrollTop=pnl.scrollHeight;
 }
 function openDealer(){
-  if(!sampleFn){toast('Dealer ist hier gerade nicht verfügbar');return}
-  openSheet('<div class="dealer"><div class="dhead">'+DEALER_AV+'<div><h2 class="dname" style="font-size:46px;color:var(--blue)">Dealer</h2><p>Dein Style-Plug. In der Demo noch ohne echte KI, aber er kennt jedes Teil in deinem Closet.</p></div></div>'+
+  if(!sampleFn){toast('Der Stylist ist hier gerade nicht verfügbar');return}
+  openSheet('<div class="dealer"><div class="dhead">'+DEALER_AV+'<div><h2 class="dname" style="font-size:46px;color:var(--blue)">Stylist</h2><p>Dein Style-Plug. In der Demo noch ohne echte KI, aber er kennt jedes Teil in deinem Closet.</p></div></div>'+
     (tts?'<button class="spk" id="spk" aria-pressed="'+dealerSpeak+'">'+(dealerSpeak?'Stimme an':'Stimme aus')+'</button>':'')+
     '<div class="msgs" id="msgs" aria-live="polite"></div><div class="qs">'+QUICK.map(q=>'<button class="chip" data-q="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div>'+
     '<form class="comp" id="dForm">'+(dict?'<button type="button" class="rbtn mic" id="mic" aria-pressed="false" aria-label="Sprechen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>':'')+
-    '<input id="dIn" type="text" placeholder="Frag Dealer…" autocomplete="off" aria-label="Nachricht an Dealer"><button class="rbtn send" aria-label="Senden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div>','Dealer');
+    '<input id="dIn" type="text" placeholder="Frag deinen Stylist…" autocomplete="off" aria-label="Nachricht an den Stylist"><button class="rbtn send" aria-label="Senden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div>','Stylist');
   drawDealer();
   const sb=$('#sb');
   $('#dForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#dIn').value.trim();if(v)sendDealer(v)});
@@ -1266,7 +1285,7 @@ async function sendDealer(msg){
   }
   const ok=id=>{const it=items.get(id);return it&&!it.sold};
   let fit=null;
-  if(res.fit&&Array.isArray(res.fit.teile)){const t=[...new Set(res.fit.teile.map(String))].filter(ok).slice(0,6);if(t.length)fit={name:String(res.fit.name||'Dealer Fit').slice(0,40),anlass:String(res.fit.anlass||'Casual').slice(0,30),teile:t}}
+  if(res.fit&&Array.isArray(res.fit.teile)){const t=[...new Set(res.fit.teile.map(String))].filter(ok).slice(0,6);if(t.length)fit={name:String(res.fit.name||'Stylist Fit').slice(0,40),anlass:String(res.fit.anlass||'Casual').slice(0,30),teile:t}}
   const sell=Array.isArray(res.sell)?[...new Set(res.sell.map(String))].filter(ok).slice(0,4):[];
   const text=String(res.reply||'').slice(0,600)||'Hier, check das.';
   Object.assign(wait,{wait:false,text,fit,sell});dealerBusy=false;drawDealer();
